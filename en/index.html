@@ -1,0 +1,240 @@
+<html lang="en" prefix="og: https://ogp.me/ns#">
+
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Julia QR Studio</title>
+  <meta name="description" content="Free, safe, and easy online QR code generator."/>
+  <!-- OGP -->
+  <meta property="og:title" content="Julia QR Studio"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://julia-qr-studio.shuheiohno1414.chatgpt.site/en/"/>
+  <meta property="og:image" content="https://julia-qr-studio.shuheiohno1414.chatgpt.site/assets/img/OGP.png"/>
+  <meta property="og:site_name" content="Julia QR Studio"/>
+  <meta property="og:description" content="Free, safe, and easy online QR code generator."/>
+  <meta property="og:locale" content="en_US"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Julia QR Studio"/>
+  <meta name="twitter:description" content="Free, safe, and easy online QR code generator."/>
+  <meta name="twitter:image" content="https://julia-qr-studio.shuheiohno1414.chatgpt.site/assets/img/OGP.png"/>
+  <!-- Hreflang -->
+  <link rel="canonical" href="https://julia-qr-studio.shuheiohno1414.chatgpt.site/en/"/>
+  <link rel="alternate" hreflang="x-default" href="https://julia-qr-studio.shuheiohno1414.chatgpt.site/"/>
+  <link rel="alternate" hreflang="en" href="https://julia-qr-studio.shuheiohno1414.chatgpt.site/en/"/>
+  <link rel="alternate" hreflang="ja" href="https://julia-qr-studio.shuheiohno1414.chatgpt.site/ja/"/>
+  <!-- Favicon -->
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml"/>
+  <!-- CSS -->
+  <link rel="stylesheet" href="../assets/css/reset.css"/>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+  <!-- JavaScript -->
+  <script src="../assets/js/script.js"></script>
+  <script type="text/javascript" src="../assets/js/node_modules/qr-code-styling/lib/qr-code-styling.js"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T15XWW0M7W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T15XWW0M7W');
+  </script>
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Julia QR Studio",
+    "description": "Free, safe, and easy online QR code generator",
+    "url": "https://julia-qr-studio.shuheiohno1414.chatgpt.site/en/",
+    "applicationCategory": "UtilityApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <div class="background"></div>
+
+  <!-- Header -->
+  <header>
+    <a class="logo" href="../">
+      <img src ="../assets/img/logo.svg" alt="QR Code Generator Logo"/>
+      <h1><span>Julia</span> QR Studio</h1>
+    </a>
+    <a class="menu" href="https://github.com/ohno/julia-qr">
+      <img src ="../assets/img/github-mark.svg" width="28" height="28" alt="GitHub"/>      
+    </a>
+  </header>
+
+  <!-- Main -->
+  <main>
+
+    <section class="section--url">
+    
+      <h2>Enter your URL</h2>
+      <p>Enter the URL you want to generate a QR code for. All processing is completed in your browser.</p>
+
+      <div class="url-container">
+        <label for="url"></label>
+        <input id="url" value="https://julialang.org/" onInput="update(0)">
+      </div>
+    
+    </section>
+
+    <section class="section--qrcode">
+    
+      <h2>Choose or Edit Colors, and Download</h2>
+      <p>Choose or edit the color for your QR code. You can download in PNG and SVG formats.</p>
+
+      <div class="color-container-group-list">
+
+        <div class="color-container-group">
+          <div class="color-container">
+            <label for="color-1"></label>
+            <input id="color-1" value="#24292E" onInput="update(1)" style="color: var(--qr-color-1);">
+          </div>
+          <div class="qrcode-container-group">
+            <div class="qrcode-container">
+              <div id="qrcode-1-1" class="qrcode">
+              </div>
+              <div class="buttons">
+                <button onClick='download(1, 1, "png");' class="download" style="background: var(--qr-color-1);"> <span class="icon-download">PNG</span> </button>
+                <button onClick='download(1, 1, "svg");' class="download" style="background: var(--qr-color-1);"> <span class="icon-download">SVG</span> </button>
+              </div>
+            </div>
+            <div class="qrcode-container">
+              <div id="qrcode-1-2" class="qrcode">
+              </div>
+              <div class="buttons">
+                <button onClick='download(1, 2, "png");' class="download" style="background: var(--qr-color-1);"> <span class="icon-download">PNG</span> </button>
+                <button onClick='download(1, 2, "svg");' class="download" style="background: var(--qr-color-1);"> <span class="icon-download">SVG</span> </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="color-container-group">
+          <div class="color-container">
+            <label for="color-2"></label>
+            <input id="color-2" value="#24292E" onInput="update(2)" style="color: var(--qr-color-2);">
+          </div>
+          <div class="qrcode-container-group">
+            <div class="qrcode-container">
+              <div id="qrcode-2-1" class="qrcode">
+              </div>
+              <div class="buttons">
+                <button onClick='download(2, 1, "png");' class="download" style="background: var(--qr-color-2);"> <span class="icon-download">PNG</span> </button>
+                <button onClick='download(2, 1, "svg");' class="download" style="background: var(--qr-color-2);"> <span class="icon-download">SVG</span> </button>
+              </div>
+            </div>
+            <div class="qrcode-container">
+              <div id="qrcode-2-2" class="qrcode">
+              </div>
+              <div class="buttons">
+                <button onClick='download(2, 2, "png");' class="download" style="background: var(--qr-color-2);"> <span class="icon-download">PNG</span> </button>
+                <button onClick='download(2, 2, "svg");' class="download" style="background: var(--qr-color-2);"> <span class="icon-download">SVG</span> </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="color-container-group">
+          <div class="color-container">
+            <label for="color-3"></label>
+            <input id="color-3" value="#24292E" onInput="update(3)" style="color: var(--qr-color-3);">
+          </div>
+          <div class="qrcode-container-group">
+            <div class="qrcode-container">
+              <div id="qrcode-3-1" class="qrcode">
+              </div>
+              <div class="buttons">
+                <button onClick='download(3, 1, "png");' class="download" style="background: var(--qr-color-3);"> <span class="icon-download">PNG</span> </button>
+                <button onClick='download(3, 1, "svg");' class="download" style="background: var(--qr-color-3);"> <span class="icon-download">SVG</span> </button>
+              </div>
+            </div>
+            <div class="qrcode-container">
+              <div id="qrcode-3-2" class="qrcode">
+              </div>
+              <div class="buttons">
+                <button onClick='download(3, 2, "png");' class="download" style="background: var(--qr-color-3);"> <span class="icon-download">PNG</span> </button>
+                <button onClick='download(3, 2, "svg");' class="download" style="background: var(--qr-color-3);"> <span class="icon-download">SVG</span> </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="color-container-group">
+          <div class="color-container">
+            <label for="color-4"></label>
+            <input id="color-4" value="#24292E" onInput="update(4)" style="color: var(--qr-color-4);">
+          </div>
+          <div class="qrcode-container-group">
+            <div class="qrcode-container">
+              <div id="qrcode-4-1" class="qrcode">
+              </div>
+              <div class="buttons">
+                <button onClick='download(4, 1, "png");' class="download" style="background: var(--qr-color-4);"> <span class="icon-download">PNG</span> </button>
+                <button onClick='download(4, 1, "svg");' class="download" style="background: var(--qr-color-4);"> <span class="icon-download">SVG</span> </button>
+              </div>
+            </div>
+            <div class="qrcode-container">
+              <div id="qrcode-4-2" class="qrcode">
+              </div>
+              <div class="buttons">
+                <button onClick='download(4, 2, "png");' class="download" style="background: var(--qr-color-4);"> <span class="icon-download">PNG</span> </button>
+                <button onClick='download(4, 2, "svg");' class="download" style="background: var(--qr-color-4);"> <span class="icon-download">SVG</span> </button>
+              </div>
+            </div>  
+          </div>
+        </div>
+
+        <div class="color-container-group">
+          <div class="color-container">
+            <label for="color-5"></label>
+            <input id="color-5" value="#24292E" onInput="update(5)" style="color: var(--qr-color-5);">
+          </div>
+          <div class="qrcode-container-group">
+            <div class="qrcode-container">
+              <div id="qrcode-5-1" class="qrcode">
+              </div>
+              <div class="buttons">
+                <button onClick='download(5, 1, "png");' class="download" style="background: var(--qr-color-5);"> <span class="icon-download">PNG</span> </button>
+                <button onClick='download(5, 1, "svg");' class="download" style="background: var(--qr-color-5);"> <span class="icon-download">SVG</span> </button>
+              </div>
+            </div>
+            <div class="qrcode-container">
+              <div id="qrcode-5-2" class="qrcode">
+              </div>
+              <div class="buttons">
+                <button onClick='download(5, 2, "png");' class="download" style="background: var(--qr-color-5);"> <span class="icon-download">PNG</span> </button>
+                <button onClick='download(5, 2, "svg");' class="download" style="background: var(--qr-color-5);"> <span class="icon-download">SVG</span> </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+    
+    <section class="section--description">
+      <h2>Thank you for using!</h2>
+      <p>This unofficial QR code generator for Julia projects is the Julia edition of GitHub:QR, built from the code of qr-code-generator. This project depends on <a href="https://fonts.google.com/icons">Google Fonts Icons</a>, <a href="https://patterncraft.reactbd.com/">PatternCraft</a> and <a href="https://github.com/kozakdenys/qr-code-styling">QR Code Styling</a>. More options are available <a href="https://qr-code-styling.com/">here</a>. You can <a href="https://github.com/sponsors/ohno">buy me a coffee</a>☕</p>
+    </section>
+
+  </section>  
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <a href="https://github.com/ohno/">© 2025 Shuhei Ohno</a>
+  </footer>	
+
+</body>
+
+</html>
