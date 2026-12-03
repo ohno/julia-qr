@@ -1,217 +1,181 @@
-<html lang="en" prefix="og: https://ogp.me/ns#">
-
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>QR Code Generator</title>
-  <meta name="description" content="Free, safe, and easy online QR code generator."/>
-  <!-- OGP -->
-  <meta property="og:title" content="QR Code Generator"/>
-  <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://ohno.github.io/qr-code-generator/en/"/>
-  <meta property="og:image" content="https://ohno.github.io/qr-code-generator/assets/img/OGP.png"/>
-  <meta property="og:site_name" content="QR Code Generator"/>
-  <meta property="og:description" content="Free, safe, and easy online QR code generator."/>
-  <meta property="og:locale" content="en_US"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="QR Code Generator"/>
-  <meta name="twitter:description" content="Free, safe, and easy online QR code generator."/>
-  <meta name="twitter:image" content="https://ohno.github.io/qr-code-generator/assets/img/OGP.png"/>
-  <!-- Hreflang -->
-  <link rel="canonical" href="https://ohno.github.io/qr-code-generator/en/"/>
-  <link rel="alternate" hreflang="x-default" href="https://ohno.github.io/qr-code-generator/"/>
-  <link rel="alternate" hreflang="en" href="https://ohno.github.io/qr-code-generator/en/"/>
-  <link rel="alternate" hreflang="ja" href="https://ohno.github.io/qr-code-generator/ja/"/>
-  <!-- Favicon -->
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml"/>
-  <!-- CSS -->
+  <meta name="theme-color" content="#192e5c"/>
+  <title>Julia QR Studio | QR codes for Julia projects</title>
+  <meta name="description" content="Generate QR codes for Julia projects in five palettes and logo designs, each with round or square modules."/>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml"/>
   <link rel="stylesheet" href="../assets/css/reset.css"/>
   <link rel="stylesheet" href="../assets/css/style.css"/>
-  <!-- JavaScript -->
-  <script src="../assets/js/script.js"></script>
-  <script type="text/javascript" src="../assets/js/node_modules/qr-code-styling/lib/qr-code-styling.js"></script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T15XWW0M7W"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-T15XWW0M7W');
-  </script>
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "QR Code Generator",
-    "description": "Free, safe, and easy online QR code generator",
-    "url": "https://ohno.github.io/qr-code-generator/en/",
-    "applicationCategory": "UtilityApplication",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
-  }
-  </script>
+  <script defer src="../vendor/qr-code-styling.js"></script>
+  <script defer src="../assets/js/julia.js"></script>
+  <script defer src="../assets/js/script.js"></script>
 </head>
 
 <body>
-  <div class="background"></div>
 
   <!-- Header -->
   <header>
-    <a class="logo" href="https://ohno.github.io/qr-code-generator/">
-      <img src ="../assets/img/logo.svg" alt="QR Code Generator Logo"/>
-      <h1><span>QR</span> Code Generator</h1>
+    <a class="logo" href="./">
+      <img src="../assets/mark.svg" alt=""/>
+      <h1>Julia <span>QR Studio</span></h1>
     </a>
-    <a class="menu" href="https://github.com/ohno/qr-code-generator">
-      <img src ="../assets/img/github-mark.svg" width="28" height="28" alt="GitHub"/>      
-    </a>
+    <nav>
+      <a href="../" hreflang="ja">日本語</a>
+      <a class="menu" href="https://github.com/ohno/julia-qr">
+        <img src="../assets/github-mark.svg" width="28" height="28" alt="GitHub"/>
+      </a>
+    </nav>
   </header>
 
   <!-- Main -->
   <main>
 
     <section class="section--url">
-    
-      <h2>Enter your URL</h2>
-      <p>Enter the URL you want to generate a QR code for. All processing is completed in your browser.</p>
 
+      <h2><label for="url">Project URL</label></h2>
+      <p>Enter a Julia project URL to update all ten QR codes as you type.</p>
       <div class="url-container">
-        <label for="url"></label>
-        <input id="url" value="https://ohno.github.io/qr-code-generator/" onInput="update(0)">
+        <label for="url" aria-hidden="true"></label>
+        <input id="url" type="url" spellcheck="false" autocomplete="url" value="https://julialang.org/" aria-describedby="status" oninput="scheduleUpdate()">
       </div>
-    
+      <p id="status" role="status"></p>
+      <noscript>Enable JavaScript to generate QR codes.</noscript>
     </section>
 
-    <section class="section--qrcode">
-    
-      <h2>Choose or Edit Colors, and Download</h2>
-      <p>Choose or edit the color for your QR code. You can download in PNG and SVG formats.</p>
-
-      <div class="color-container-group-list">
+    <section class="section--qrcode" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Choose a design to download</h2>
+      <p>The top row uses dots and the bottom row uses squares. Edit the ink color for each column.</p>
+      <p class="scroll-help">Scroll horizontally to compare all five columns.</p>
+      <div class="color-container-group-list" role="region" aria-labelledby="gallery-title" tabindex="0">
 
         <div class="color-container-group">
+          <h3>Monochrome</h3>
           <div class="color-container">
-            <label for="color-1"></label>
-            <input id="color-1" value="#24292E" onInput="update(1)" style="color: var(--qr-color-1);">
+            <label for="color-1"><span class="sr-only">Monochrome ink color</span></label>
+            <input id="color-1" value="#000000" onInput="update(1)" style="color: var(--qr-color-1);">
           </div>
           <div class="qrcode-container-group">
             <div class="qrcode-container">
-              <div id="qrcode-1-1" class="qrcode">
+              <div id="qrcode-1-1" class="qrcode" role="img" aria-label="Monochrome・Dots">
               </div>
               <div class="buttons">
-                <button onClick='download(1, 1, "png");' class="download" style="background: var(--qr-color-1);"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(1, 1, "svg");' class="download" style="background: var(--qr-color-1);"> <span class="icon-download">SVG</span> </button>
+                <button type="button" onclick='download(1, 1, "png")' class="download" disabled aria-label="Monochrome・Dots (PNG)"> <span class="icon-download">PNG</span> </button>
+                <button type="button" onclick='download(1, 1, "svg")' class="download" disabled aria-label="Monochrome・Dots (SVG)"> <span class="icon-download">SVG</span> </button>
               </div>
             </div>
             <div class="qrcode-container">
-              <div id="qrcode-1-2" class="qrcode">
+              <div id="qrcode-1-2" class="qrcode" role="img" aria-label="Monochrome・Squares">
               </div>
               <div class="buttons">
-                <button onClick='download(1, 2, "png");' class="download" style="background: var(--qr-color-1);"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(1, 2, "svg");' class="download" style="background: var(--qr-color-1);"> <span class="icon-download">SVG</span> </button>
+                <button type="button" onclick='download(1, 2, "png")' class="download" disabled aria-label="Monochrome・Squares (PNG)"> <span class="icon-download">PNG</span> </button>
+                <button type="button" onclick='download(1, 2, "svg")' class="download" disabled aria-label="Monochrome・Squares (SVG)"> <span class="icon-download">SVG</span> </button>
               </div>
             </div>
           </div>
         </div>
 
         <div class="color-container-group">
+          <h3>Julia Colors</h3>
           <div class="color-container">
-            <label for="color-2"></label>
-            <input id="color-2" value="#24292E" onInput="update(2)" style="color: var(--qr-color-2);">
+            <label for="color-2"><span class="sr-only">Julia Colors ink color</span></label>
+            <input id="color-2" value="#344e9c" onInput="update(2)" style="color: var(--qr-color-2);">
           </div>
           <div class="qrcode-container-group">
             <div class="qrcode-container">
-              <div id="qrcode-2-1" class="qrcode">
+              <div id="qrcode-2-1" class="qrcode" role="img" aria-label="Julia Colors・Dots">
               </div>
               <div class="buttons">
-                <button onClick='download(2, 1, "png");' class="download" style="background: var(--qr-color-2);"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(2, 1, "svg");' class="download" style="background: var(--qr-color-2);"> <span class="icon-download">SVG</span> </button>
+                <button type="button" onclick='download(2, 1, "png")' class="download" disabled aria-label="Julia Colors・Dots (PNG)"> <span class="icon-download">PNG</span> </button>
+                <button type="button" onclick='download(2, 1, "svg")' class="download" disabled aria-label="Julia Colors・Dots (SVG)"> <span class="icon-download">SVG</span> </button>
               </div>
             </div>
             <div class="qrcode-container">
-              <div id="qrcode-2-2" class="qrcode">
+              <div id="qrcode-2-2" class="qrcode" role="img" aria-label="Julia Colors・Squares">
               </div>
               <div class="buttons">
-                <button onClick='download(2, 2, "png");' class="download" style="background: var(--qr-color-2);"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(2, 2, "svg");' class="download" style="background: var(--qr-color-2);"> <span class="icon-download">SVG</span> </button>
+                <button type="button" onclick='download(2, 2, "png")' class="download" disabled aria-label="Julia Colors・Squares (PNG)"> <span class="icon-download">PNG</span> </button>
+                <button type="button" onclick='download(2, 2, "svg")' class="download" disabled aria-label="Julia Colors・Squares (SVG)"> <span class="icon-download">SVG</span> </button>
               </div>
             </div>
           </div>
         </div>
 
         <div class="color-container-group">
+          <h3>Julia Dots</h3>
           <div class="color-container">
-            <label for="color-3"></label>
-            <input id="color-3" value="#24292E" onInput="update(3)" style="color: var(--qr-color-3);">
+            <label for="color-3"><span class="sr-only">Julia Dots ink color</span></label>
+            <input id="color-3" value="#344e9c" onInput="update(3)" style="color: var(--qr-color-3);">
           </div>
           <div class="qrcode-container-group">
             <div class="qrcode-container">
-              <div id="qrcode-3-1" class="qrcode">
+              <div id="qrcode-3-1" class="qrcode" role="img" aria-label="Julia Dots・Dots">
               </div>
               <div class="buttons">
-                <button onClick='download(3, 1, "png");' class="download" style="background: var(--qr-color-3);"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(3, 1, "svg");' class="download" style="background: var(--qr-color-3);"> <span class="icon-download">SVG</span> </button>
+                <button type="button" onclick='download(3, 1, "png")' class="download" disabled aria-label="Julia Dots・Dots (PNG)"> <span class="icon-download">PNG</span> </button>
+                <button type="button" onclick='download(3, 1, "svg")' class="download" disabled aria-label="Julia Dots・Dots (SVG)"> <span class="icon-download">SVG</span> </button>
               </div>
             </div>
             <div class="qrcode-container">
-              <div id="qrcode-3-2" class="qrcode">
+              <div id="qrcode-3-2" class="qrcode" role="img" aria-label="Julia Dots・Squares">
               </div>
               <div class="buttons">
-                <button onClick='download(3, 2, "png");' class="download" style="background: var(--qr-color-3);"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(3, 2, "svg");' class="download" style="background: var(--qr-color-3);"> <span class="icon-download">SVG</span> </button>
+                <button type="button" onclick='download(3, 2, "png")' class="download" disabled aria-label="Julia Dots・Squares (PNG)"> <span class="icon-download">PNG</span> </button>
+                <button type="button" onclick='download(3, 2, "svg")' class="download" disabled aria-label="Julia Dots・Squares (SVG)"> <span class="icon-download">SVG</span> </button>
               </div>
             </div>
           </div>
         </div>
 
         <div class="color-container-group">
+          <h3>Julia Logo</h3>
           <div class="color-container">
-            <label for="color-4"></label>
-            <input id="color-4" value="#24292E" onInput="update(4)" style="color: var(--qr-color-4);">
+            <label for="color-4"><span class="sr-only">Julia Logo ink color</span></label>
+            <input id="color-4" value="#344e9c" onInput="update(4)" style="color: var(--qr-color-4);">
           </div>
           <div class="qrcode-container-group">
             <div class="qrcode-container">
-              <div id="qrcode-4-1" class="qrcode">
+              <div id="qrcode-4-1" class="qrcode" role="img" aria-label="Julia Logo・Dots">
               </div>
               <div class="buttons">
-                <button onClick='download(4, 1, "png");' class="download" style="background: var(--qr-color-4);"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(4, 1, "svg");' class="download" style="background: var(--qr-color-4);"> <span class="icon-download">SVG</span> </button>
+                <button type="button" onclick='download(4, 1, "png")' class="download" disabled aria-label="Julia Logo・Dots (PNG)"> <span class="icon-download">PNG</span> </button>
+                <button type="button" onclick='download(4, 1, "svg")' class="download" disabled aria-label="Julia Logo・Dots (SVG)"> <span class="icon-download">SVG</span> </button>
               </div>
             </div>
             <div class="qrcode-container">
-              <div id="qrcode-4-2" class="qrcode">
+              <div id="qrcode-4-2" class="qrcode" role="img" aria-label="Julia Logo・Squares">
               </div>
               <div class="buttons">
-                <button onClick='download(4, 2, "png");' class="download" style="background: var(--qr-color-4);"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(4, 2, "svg");' class="download" style="background: var(--qr-color-4);"> <span class="icon-download">SVG</span> </button>
+                <button type="button" onclick='download(4, 2, "png")' class="download" disabled aria-label="Julia Logo・Squares (PNG)"> <span class="icon-download">PNG</span> </button>
+                <button type="button" onclick='download(4, 2, "svg")' class="download" disabled aria-label="Julia Logo・Squares (SVG)"> <span class="icon-download">SVG</span> </button>
               </div>
-            </div>  
+            </div>
           </div>
         </div>
 
         <div class="color-container-group">
+          <h3>JuliaCon</h3>
           <div class="color-container">
-            <label for="color-5"></label>
-            <input id="color-5" value="#24292E" onInput="update(5)" style="color: var(--qr-color-5);">
+            <label for="color-5"><span class="sr-only">JuliaCon ink color</span></label>
+            <input id="color-5" value="#344e9c" onInput="update(5)" style="color: var(--qr-color-5);">
           </div>
           <div class="qrcode-container-group">
             <div class="qrcode-container">
-              <div id="qrcode-5-1" class="qrcode">
+              <div id="qrcode-5-1" class="qrcode" role="img" aria-label="JuliaCon・Dots">
               </div>
               <div class="buttons">
-                <button onClick='download(5, 1, "png");' class="download" style="background: var(--qr-color-5);"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(5, 1, "svg");' class="download" style="background: var(--qr-color-5);"> <span class="icon-download">SVG</span> </button>
+                <button type="button" onclick='download(5, 1, "png")' class="download" disabled aria-label="JuliaCon・Dots (PNG)"> <span class="icon-download">PNG</span> </button>
+                <button type="button" onclick='download(5, 1, "svg")' class="download" disabled aria-label="JuliaCon・Dots (SVG)"> <span class="icon-download">SVG</span> </button>
               </div>
             </div>
             <div class="qrcode-container">
-              <div id="qrcode-5-2" class="qrcode">
+              <div id="qrcode-5-2" class="qrcode" role="img" aria-label="JuliaCon・Squares">
               </div>
               <div class="buttons">
-                <button onClick='download(5, 2, "png");' class="download" style="background: var(--qr-color-5);"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(5, 2, "svg");' class="download" style="background: var(--qr-color-5);"> <span class="icon-download">SVG</span> </button>
+                <button type="button" onclick='download(5, 2, "png")' class="download" disabled aria-label="JuliaCon・Squares (PNG)"> <span class="icon-download">PNG</span> </button>
+                <button type="button" onclick='download(5, 2, "svg")' class="download" disabled aria-label="JuliaCon・Squares (SVG)"> <span class="icon-download">SVG</span> </button>
               </div>
             </div>
           </div>
@@ -220,21 +184,14 @@
       </div>
 
     </section>
-    
+
     <section class="section--description">
-      <h2>Thank you for using!</h2>
-      <p>This project depends on <a href="https://fonts.google.com/icons">Google Fonts Icons</a>, <a href="https://patterncraft.reactbd.com/">PatternCraft</a> and <a href="https://github.com/kozakdenys/qr-code-styling">QR Code Styling</a>. More options are available <a href="https://qr-code-styling.com/">here</a>. You can <a href="https://github.com/sponsors/ohno">buy me a coffee</a>☕</p>
+      <h2>About this generator</h2>
+      <p>This unofficial Julia edition of <a href="https://ohno.github.io/github-qr/">GitHub:QR</a> is built from a copy of Shuhei Ohno’s <a href="https://github.com/ohno/qr-code-generator">qr-code-generator</a>. Your browser processes the URL and exports the images locally.</p>
+      <p>The Julia artwork comes from Stefan Karpinski’s <a href="https://github.com/JuliaLang/julia-logo-graphics">Julia Logo Graphics</a>. The monochrome mark is recolored black. The logos and adaptations are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The JuliaCon logo comes from the <a href="https://github.com/JuliaCon/www.juliacon.org">JuliaCon website</a>.</p>
     </section>
-
-  </section>  
-
   </main>
 
-  <!-- Footer -->
-  <footer>
-    <a href="https://github.com/ohno/">© 2025 Shuhei Ohno</a>
-  </footer>	
-
+  <footer><a href="https://github.com/ohno/">© Shuhei Ohno</a></footer>
 </body>
-
 </html>
