@@ -1,5 +1,5 @@
 // generate // https://github.com/oblakstudio/qr-code-styling
-function generate(extension="canvas", url="https://ohno.github.io/qr-code-generator/", color="#1B1817", design="dots") {
+function generate(extension="canvas", url="https://github.com/ohno/julia-qr", color="#1B1817", design="dots") {
 
   const width = (extension === "svg") ? 200 : 1200;
   const height = (extension === "svg") ? 200 : 1200;
@@ -62,7 +62,7 @@ function display(id, qrcode, background="#FFFFFF") {
 function getURL() {
   let url = document.getElementById('url').value;
   if (url=="") {
-    url = "https://ohno.github.io/qr-code-generator/";
+    url = "https://github.com/ohno/julia-qr";
   }
   return url;
 }
