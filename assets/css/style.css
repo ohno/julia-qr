@@ -1,12 +1,12 @@
 /* variable */
 :root {
   /* Font Colors */
-  --font-color: #46505C; /* #4a5565; */
-  --font-color-header: #39414A; /* #24292F; */
+  --font-color: #42516e; /* #4a5565; */
+  --font-color-header: #172b50; /* #24292F; */
   /* --font-color-accent: #00C8C8F0; */
   /* --font-color-accent-gradient: linear-gradient(90deg, rgba(0,255,200,1) 0%, rgba(0,200,255,1) 100%); */
-  --font-color-accent: rgba(255, 100, 180, 1.0);
-  --font-color-accent-gradient: linear-gradient(115deg, rgba(255, 100, 180, 1.0) 0%, rgba(120, 190, 255, 0.95) 100%);
+  --font-color-accent: rgba(64, 99, 216, 1.0);
+  --font-color-accent-gradient: linear-gradient(115deg, rgba(64, 99, 216, 1.0) 0%, rgba(52, 78, 156, 0.95) 100%);
   --font-color-footer: var(--font-color);
   /* Background Colors */
   --background-color: /* Soft Pastel Dream */
@@ -29,10 +29,10 @@
     radial-gradient(circle 500px at 100% 0%, rgba(59,130,246,0.3), transparent);
     /* background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%; */
   --background-color: /* Aurora Dream Diagonal Flow, https://patterncraft.reactbd.com/ */
-    radial-gradient(ellipse 80% 60% at 5% 40%, rgba(175, 109, 255, 0.48), transparent 67%),
-    radial-gradient(ellipse 70% 60% at 45% 45%, rgba(255, 100, 180, 0.41), transparent 67%),
-    radial-gradient(ellipse 62% 52% at 83% 76%, rgba(255, 235, 170, 0.44), transparent 63%),
-    radial-gradient(ellipse 60% 48% at 75% 20%, rgba(120, 190, 255, 0.36), transparent 66%),
+    radial-gradient(ellipse 80% 60% at 5% 40%, rgba(64, 99, 216, 0.48), transparent 67%),
+    radial-gradient(ellipse 70% 60% at 45% 45%, rgba(149, 88, 178, 0.41), transparent 67%),
+    radial-gradient(ellipse 62% 52% at 83% 76%, rgba(56, 152, 38, 0.44), transparent 63%),
+    radial-gradient(ellipse 60% 48% at 75% 20%, rgba(203, 60, 51, 0.36), transparent 66%),
     linear-gradient(45deg, #f7eaff 0%, #fde2ea 100%);
   --background-input-url: rgba(255, 255, 255, 0.7);
   --background-input-color: rgba(255, 255, 255, 0.7);
