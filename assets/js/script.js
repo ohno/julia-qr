@@ -69,11 +69,7 @@ function getURL() {
 
 // get color
 function getColor(color_number) {
-  let color = document.getElementById(`color-${color_number}`).value;
-  if (!/^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$/.test(color)) {
-    color = getComputedStyle(document.querySelector(':root')).getPropertyValue(`--qr-color-${color_number}`);
-  }
-  return color;
+  return getComputedStyle(document.documentElement).getPropertyValue(`--qr-color-${color_number}`).trim();
 }
 
 // get design
@@ -98,30 +94,14 @@ function download(n, m, extension="canvas") {
 }
 
 // update
-function update(n) {
-  if (n === 0) {
-    for (let i = 1; i <= 5; i++) {
-      for (let j = 1; j <= 2; j++) {
-        display(`qrcode-${i}-${j}`, template(i, j, "canvas"), "#FFFFFF90");
-      }
-      document.querySelector(':root').style.setProperty(`--qr-color-${i}`, getColor(i));
+function update() {
+  for (let i = 1; i <= 5; i++) {
+    for (let j = 1; j <= 2; j++) {
+      display(`qrcode-${i}-${j}`, template(i, j, "canvas"), "#FFFFFF90");
     }
-  } else {
-    display(`qrcode-${n}-${1}`, template(n, 1, "canvas"), "#FFFFFF90");
-    display(`qrcode-${n}-${2}`, template(n, 2, "canvas"), "#FFFFFF90");
-    document.querySelector(':root').style.setProperty(`--qr-color-${n}`, getColor(n));
   }
   return 0;
-  // #00000040
 }
 
 // on load
-window.onload = function() {
-  // set colors
-  for (let i = 1; i <= 5; i++) {
-    let color = window.getComputedStyle(document.querySelector(':root')).getPropertyValue(`--qr-color-${i}`);
-    document.getElementById(`color-${i}`).value = color;
-  }
-  // update QR codes
-  update(0);
-}
+window.onload = update;

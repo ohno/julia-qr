@@ -79,7 +79,7 @@
 
       <div class="url-container">
         <label for="url"></label>
-        <input id="url" value="https://github.com/ohno/julia-qr" onInput="update(0)">
+        <input id="url" value="https://github.com/ohno/julia-qr" onInput="update()">
       </div>
     
     </section>
@@ -87,15 +87,11 @@
     <section class="section--qrcode">
     
       <h2>Choose a design</h2>
-      <p>Compare the ten designs and download your favorite as PNG or SVG. To change the color of a pair, edit its hex code.</p>
+      <p>Compare the ten designs and download your favorite as PNG or SVG.</p>
 
       <div class="color-container-group-list">
 
         <div class="color-container-group">
-          <div class="color-container">
-            <label for="color-1"></label>
-            <input id="color-1" value="#24292E" onInput="update(1)" style="color: var(--qr-color-1);">
-          </div>
           <div class="qrcode-container-group">
             <div class="qrcode-container">
               <div id="qrcode-1-1" class="qrcode">
@@ -117,10 +113,6 @@
         </div>
 
         <div class="color-container-group">
-          <div class="color-container">
-            <label for="color-2"></label>
-            <input id="color-2" value="#24292E" onInput="update(2)" style="color: var(--qr-color-2);">
-          </div>
           <div class="qrcode-container-group">
             <div class="qrcode-container">
               <div id="qrcode-2-1" class="qrcode">
@@ -142,10 +134,6 @@
         </div>
 
         <div class="color-container-group">
-          <div class="color-container">
-            <label for="color-3"></label>
-            <input id="color-3" value="#24292E" onInput="update(3)" style="color: var(--qr-color-3);">
-          </div>
           <div class="qrcode-container-group">
             <div class="qrcode-container">
               <div id="qrcode-3-1" class="qrcode">
@@ -167,10 +155,6 @@
         </div>
 
         <div class="color-container-group">
-          <div class="color-container">
-            <label for="color-4"></label>
-            <input id="color-4" value="#24292E" onInput="update(4)" style="color: var(--qr-color-4);">
-          </div>
           <div class="qrcode-container-group">
             <div class="qrcode-container">
               <div id="qrcode-4-1" class="qrcode">
@@ -192,10 +176,6 @@
         </div>
 
         <div class="color-container-group">
-          <div class="color-container">
-            <label for="color-5"></label>
-            <input id="color-5" value="#24292E" onInput="update(5)" style="color: var(--qr-color-5);">
-          </div>
           <div class="qrcode-container-group">
             <div class="qrcode-container">
               <div id="qrcode-5-1" class="qrcode">

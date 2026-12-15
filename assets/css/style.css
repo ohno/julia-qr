@@ -35,7 +35,6 @@
     radial-gradient(ellipse 60% 48% at 75% 20%, rgba(203, 60, 51, 0.36), transparent 66%),
     linear-gradient(45deg, #f7eaff 0%, #fde2ea 100%);
   --background-input-url: rgba(255, 255, 255, 0.7);
-  --background-input-color: rgba(255, 255, 255, 0.7);
   --background-qrcode-container: rgba(255, 255, 255, 0.7);
   --background-download-button: var(--font-color-header);
   /* QR Code Colors */
@@ -290,70 +289,6 @@ input:active {
   justify-content: center;
   flex-direction: column;
   gap: 15px;
-}
-
-.color-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: row;
-  background: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-  border-radius: 8px;
-  height: 30px;
-  width: calc(var(--qr-size) + 20px);
-}
-
-.color-container label {
-  height: 100%;
-  width: 21px;
-  margin-left: 10px;
-  margin-right: 10px;
-  background: url("data:image/svg+xml;utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' height='20px' viewBox='0 -960 960 960' width='20px' fill='%234a5565'%3E%3Cpath d='M216-216h51l375-375-51-51-375 375v51Zm-72 72v-153l498-498q11-11 23.84-16 12.83-5 27-5 14.16 0 27.16 5t24 16l51 51q11 11 16 24t5 26.54q0 14.45-5.02 27.54T795-642L297-144H144Zm600-549-51-51 51 51Zm-127.95 76.95L591-642l51 51-25.95-25.05Z'/%3E%3C/svg%3E");
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  background-position: center;
-  transition: 0.3s;
-}
-
-.color-container input {
-  width: 100%;
-  max-width: 100%;
-  font-size: 12px;
-  font-weight: bold;
-  line-height: 30px;
-  padding-right: 34px;
-  text-align: center;
-  box-sizing: border-box;
-  outline: none;
-  background: transparent;
-  position: relative;
-  display: inline-block;
-  color: var(--font-color);
-  transition: 0.2s;
-}
-
-.color-container:hover label,
-.color-container:focus label,
-.color-container:active label,
-.color-container:has(input:hover) label,
-.color-container:has(input:focus) label,
-.color-container:has(input:active) label {
-  width: 24px;
-  margin-left: 8px;
-  margin-right: 8px;
-  transition: 0.2s;
-}
-
-.color-container:hover input,
-.color-container:focus input,
-.color-container:active input,
-.color-container input:hover,
-.color-container input:focus,
-.color-container input:active {
-  font-size: 13px;
-  color: var(--font-color-header);
-  transition: 0.2s;
 }
 
 .color-container-group-list {
