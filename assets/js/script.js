@@ -1,61 +1,75 @@
-// generate // https://github.com/oblakstudio/qr-code-styling
-function generate(extension="canvas", url="https://github.com/ohno/julia-qr", color="#1B1817", design="dots") {
+const juliaBlack = "#000000";
+const capacityMessage = "This URL is too long for a QR code. Try a shorter URL.";
+let updateTimer;
+let revision = 0;
 
-  const width = (extension === "svg") ? 200 : 1200;
-  const height = (extension === "svg") ? 200 : 1200;
-  const cornersSquareType = (design === "dots") ? "extra-rounded" : "square";
-  const cornersDotType = (design === "dots") ? "dot" : "square";
-  const dotsType = (design === "dots") ? "dots" : "square";
-  // let logoImage = logo_string(logo);
-
-  const qrCode = new QRCodeStyling({
-    width: width,
-    height: height,
-    type: extension,
-    data: url,
-    // image: logoImage,
-    backgroundOptions: {
-      color: "transparent",
-    },
-    cornersSquareOptions: {
-      color: color,
-      type: cornersSquareType,
-    },
-    cornersDotOptions: {
-      color: color,
-      type: cornersDotType,
-    },
-    dotsOptions: {
-      color: color,
-      type: dotsType,
-    },
-    imageOptions: {
-      imageSize: 0.5,
-      margin: 10
-    },
-  });
-  
-  // return
-  return qrCode;
+function createSymbol(options) {
+  const size = options.width;
+  const qrCode = new QRCodeStyling(options);
+  const container = document.createElement("div");
+  qrCode.append(container);
+  const svg = container.firstElementChild;
+  svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
+  const exportSize = Math.max(200, 4 * qrGrid(svg).count);
+  svg.setAttribute("width", exportSize);
+  svg.setAttribute("height", exportSize);
+  return svg;
 }
 
-// display
-function display(id, qrcode, background="#FFFFFF") {
-  // reset
-  let parent = document.getElementById(id);
-  while (parent.lastChild) {
-    parent.removeChild(parent.lastChild);
+function colorCorners(svg) {
+  const center = svg.viewBox.baseVal.width / 2;
+  for (const finder of svg.querySelectorAll('rect[clip-path*="corners-"]')) {
+    let color = "#389826"; // top left
+    if (finder.x.baseVal.value > center) color = "#9558B2"; // top right
+    if (finder.y.baseVal.value > center) color = "#CB3C33"; // bottom left
+    finder.setAttribute("fill", color);
   }
-  // show
-  qrcode.append(parent);
-  // resize
-  let child = parent.children[0];
-  let qrSize = getComputedStyle(document.querySelector(':root')).getPropertyValue('--qr-size');
-  child.style.width  = qrSize;
-  child.style.height = qrSize;
-  parent.parentNode.style.background = background;
-  // return
-  return child;
+  return svg;
+}
+
+async function logoBase(options, standard, url) {
+  let high;
+  try {
+    high = colorCorners(createSymbol({ ...options, qrOptions: { errorCorrectionLevel: "H" } }));
+  } catch (error) {
+    if (!String(error).includes("overflow")) throw error;
+    return standard;
+  }
+  // At 120px, a less dense symbol can read better despite having less redundancy.
+  const grid = qrGrid(high);
+  if (grid.count > 40 && !await readsPreview(high, url) && await readsPreview(standard, url)) return standard;
+  return high;
+}
+
+async function withLogo(base, logo, url, cancelled, plain) {
+  try {
+    const svg = await base;
+    if (cancelled()) return;
+    const fitted = await fitLogo(svg.cloneNode(true), logo, url, cancelled);
+    if (fitted) return fitted;
+  } catch (error) {
+    console.warn("Could not render or verify the QR logo.", error);
+  }
+  if (cancelled()) return;
+  const fallback = await plain;
+  if (fallback) return { ...fallback, logoOmitted: true };
+}
+
+async function display(id, pending, cancelled) {
+  const result = await pending;
+  if (!result || cancelled()) return;
+  const slot = document.getElementById(id);
+  const image = new Image();
+  image.alt = "QR code";
+  image.src = result.source;
+  slot.replaceChildren(image);
+  if (result.logoOmitted) {
+    const note = document.createElement("small");
+    note.textContent = "Verified without a logo";
+    slot.append(note);
+  }
+  for (const button of slot.parentNode.querySelectorAll("button")) button.disabled = false;
+  return result;
 }
 
 // get URL
@@ -67,11 +81,6 @@ function getURL() {
   return url;
 }
 
-// get color
-function getColor(color_number) {
-  return getComputedStyle(document.documentElement).getPropertyValue(`--qr-color-${color_number}`).trim();
-}
-
 // get design
 function getDesign(design_number) {
   let design = "dots";
@@ -79,29 +88,95 @@ function getDesign(design_number) {
   return design;
 }
 
-// template
-function template(n, m, extension="canvas") {
-  let url = getURL();
-  let color = getColor(n);
-  let design = getDesign(m);
-  return generate(extension, url, color, design);
-}
-
 // download
-function download(n, m, extension="canvas") {
-  template(n, m, extension).download({ name: "QR", extension: extension });
-  return 0;
+async function download(n, m, extension) {
+  const version = revision;
+  const image = document.querySelector(`#qrcode-${n}-${m} img`);
+  if (!image) return;
+  const link = document.createElement("a");
+  link.href = image.src;
+  if (extension === "png") {
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1200;
+    canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+    link.href = canvas.toDataURL("image/png");
+  }
+  link.download = `QR.${extension}`;
+  if (version === revision) link.click();
 }
 
-// update
+function setStatus(message) {
+  const status = document.getElementById("qr-status");
+  status.textContent = message;
+  status.hidden = !message;
+}
+
 function update() {
-  for (let i = 1; i <= 5; i++) {
-    for (let j = 1; j <= 2; j++) {
-      display(`qrcode-${i}-${j}`, template(i, j, "canvas"), "#FFFFFF90");
+  const url = getURL();
+  const version = ++revision;
+  clearTimeout(updateTimer);
+  for (const slot of document.querySelectorAll(".qrcode")) {
+    slot.replaceChildren();
+    for (const button of slot.parentNode.querySelectorAll("button")) button.disabled = true;
+  }
+  // Version 40 holds at most 7,089 characters, even in numeric mode.
+  if (url.length > 7089) {
+    setStatus(capacityMessage);
+    return;
+  }
+  setStatus("Checking QR codes…");
+  updateTimer = setTimeout(async () => {
+    const cancelled = () => version !== revision;
+    try {
+      const data = Array.from(new TextEncoder().encode(url), byte => String.fromCharCode(byte)).join("");
+      const rows = await Promise.all([1, 2].map(row => renderRow(row, url, data, cancelled)));
+      if (cancelled()) return;
+      const results = rows.flat();
+      if (results.some(result => !result)) setStatus("Some designs could not be verified for this URL.");
+      else if (results.some(result => result.fullSizeOnly)) setStatus("For this URL, scan the full-size download for the densest designs.");
+      else setStatus("");
+    } catch (error) {
+      if (cancelled()) return;
+      setStatus(String(error).includes("overflow")
+        ? capacityMessage
+        : "QR code verification failed. Reload the page and try again.");
+    }
+  }, 150);
+}
+
+async function renderRow(row, url, data, cancelled) {
+  const design = getDesign(row);
+  const options = {
+    width: 1200,
+    height: 1200,
+    type: "svg",
+    data,
+    backgroundOptions: { color: "none" },
+    cornersSquareOptions: { color: juliaBlack, type: design === "dots" ? "extra-rounded" : "square" },
+    cornersDotOptions: { color: juliaBlack, type: design === "dots" ? "dot" : "square" },
+    dotsOptions: { color: juliaBlack, type: design },
+  };
+  // Preserve Q for ordinary URLs, then use the remaining QR capacity if needed.
+  let standard;
+  for (const level of ["Q", "M", "L"]) {
+    options.qrOptions = { errorCorrectionLevel: level };
+    try {
+      standard = createSymbol(options);
+      break;
+    } catch (error) {
+      if (level === "L" || !String(error).includes("overflow")) throw error;
     }
   }
-  return 0;
+  const colored = colorCorners(standard.cloneNode(true));
+  const plain = checkPlain(colored, url, cancelled);
+  const base = logoBase(options, colored, url);
+  const designs = [
+    checkPlain(standard, url, cancelled),
+    plain,
+    ...[qrLogos.dots, qrLogos.julia, qrLogos.juliacon].map(logo => withLogo(base, logo, url, cancelled, plain)),
+  ];
+  return Promise.all(designs.map((design, index) => display(`qrcode-${index + 1}-${row}`, design, cancelled)));
 }
 
-// on load
 window.onload = update;
