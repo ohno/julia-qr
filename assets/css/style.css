@@ -37,12 +37,6 @@
   --background-input-url: rgba(255, 255, 255, 0.7);
   --background-qrcode-container: rgba(255, 255, 255, 0.7);
   --background-download-button: var(--font-color-header);
-  /* QR Code Colors */
-  --qr-color-1: #24292E; /* #222222 ; */
-  --qr-color-2: #0064C8; /* #1E63B5 ; */
-  --qr-color-3: #00C864; /* #2F8F4E ; */
-  --qr-color-4: #E06D15; /* #F28C2B ; */
-  --qr-color-5: #BC1C5F; /* #D64545 ; */
   /* QR Code Sizes */
   --qr-size: 120px;
 }
@@ -67,7 +61,7 @@ section a {
 
 /* basis */
 html{
-  height: -webkit-fill-available;
+  min-height: -webkit-fill-available;
 }
 
 body {
