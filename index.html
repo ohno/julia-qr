@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en" prefix="og: https://ogp.me/ns#">
 
 <head>
@@ -23,8 +24,11 @@
   <link rel="alternate" hreflang="en" href="https://ohno.github.io/julia-qr/"/>
   <!-- Favicon -->
   <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml"/>
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"/>
   <!-- CSS -->
-  <link rel="stylesheet" href="./assets/css/reset.css"/>
   <link rel="stylesheet" href="./assets/css/style.css"/>
   <!-- JavaScript -->
   <script src="./assets/js/vendor/zxing-reader.js"></script>
@@ -58,166 +62,228 @@
   </script>
 </head>
 
-<body>
-  <div class="background"></div>
+<body class="flex min-h-dvh flex-col bg-base-100 text-base-content">
 
   <!-- Header -->
-  <header>
-    <a class="logo" href="./">
-      <img src ="./assets/img/logo.svg" alt="QR Code Generator Logo"/>
-      <h1>Julia:<span>QR</span></h1>
-    </a>
-    <a class="menu" href="https://github.com/ohno/julia-qr">
-      <img src ="./assets/img/github-mark.svg" width="28" height="28" alt="GitHub"/>      
-    </a>
+  <header class="navbar sticky top-0 z-20 border-b border-transparent px-0 transition-colors duration-300 motion-reduce:transition-none data-scrolled:border-base-content/10 data-scrolled:bg-base-100/70 data-scrolled:backdrop-blur-md">
+    <!-- Same width as the sections below; the negative margins line the icons up with their edges -->
+    <div class="mx-auto flex w-full max-w-6xl items-center px-4 sm:px-6">
+    <div class="flex-1">
+      <a href="./" class="btn btn-ghost -ml-2 gap-2 px-2 text-xl font-black">
+        <span class="grid size-8 place-items-center rounded-lg bg-white"><img src="./assets/img/logo.svg" alt="QR Code Generator Logo" class="size-6"/></span>
+        <h1>Julia:QR</h1>
+      </a>
+    </div>
+    <div class="flex flex-none items-center gap-1">
+      <label class="btn btn-ghost btn-circle swap swap-rotate" title="Switch between light and dark">
+        <input type="checkbox" class="theme-controller" value="julia-dark" aria-label="Dark theme"/>
+        <svg class="swap-off size-5 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-360q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Zm0 80q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480q0 83-58.5 141.5T480-280ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Zm326-268Z"/></svg>
+        <svg class="swap-on size-5 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q14 0 27.5 1t26.5 3q-41 29-65.5 75.5T444-660q0 90 63 153t153 63q55 0 101-24.5t75-65.5q2 13 3 26.5t1 27.5q0 150-105 255T480-120Zm0-80q88 0 158-48.5T740-375q-20 5-40 8t-40 3q-123 0-209.5-86.5T364-660q0-20 3-40t8-40q-78 32-126.5 102T200-480q0 116 82 198t198 82Zm-10-270Z"/></svg>
+      </label>
+      <a href="https://github.com/ohno/julia-qr" class="btn btn-ghost -mr-3 gap-2 px-3" aria-label="GitHub"><svg class="size-5 fill-current" viewBox="0 0 98 96" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"/></svg><span class="max-sm:hidden">GitHub</span></a>
+    </div>
+    </div>
   </header>
 
   <!-- Main -->
-  <main>
+  <main class="flex-1">
 
-    <section class="section--url">
-    
-      <h2>Enter your project URL</h2>
-      <p>Paste a link to your Julia project. The QR codes update in your browser as you type.</p>
-
-      <div class="url-container">
-        <label for="url"></label>
-        <input id="url" value="https://github.com/ohno/julia-qr" onInput="update()">
+    <!-- Hero: URL -->
+    <section class="hero hero-glow -mt-16 border-b border-base-300 pt-16">
+      <div class="hero-content w-full max-w-4xl flex-col gap-0 px-4 py-16 text-center sm:py-24">
+        <h2 class="text-4xl leading-[1.05] font-black tracking-tight text-balance sm:text-6xl">QR codes for your Julia project</h2>
+        <p class="mt-4 w-full max-w-2xl text-base text-balance text-base-content/70 sm:text-lg">Paste a link to your Julia project. The QR codes update in your browser as you type.</p>
+        <div class="aura mt-8 block w-full max-w-2xl text-left">
+          <label class="input input-xl w-full gap-3 border-base-300 bg-base-100 text-base-content">
+            <svg class="size-6 shrink-0 fill-current opacity-60" viewBox="0 -960 960 960" aria-hidden="true"><path d="M432-288H288q-79.68 0-135.84-56.23Q96-400.45 96-480.23 96-560 152.16-616q56.16-56 135.84-56h144v72H288q-50 0-85 35t-35 85q0 50 35 85t85 35h144v72Zm-96-156v-72h288v72H336Zm192 156v-72h144q50 0 85-35t35-85q0-50-35-85t-85-35H528v-72h144q79.68 0 135.84 56.23 56.16 56.22 56.16 136Q864-400 807.84-344 751.68-288 672-288H528Z"/></svg>
+            <span class="sr-only">Project URL</span>
+            <input id="url" value="https://github.com/ohno/julia-qr" onInput="update()" class="text-base sm:text-lg">
+          </label>
+        </div>
       </div>
-    
     </section>
 
-    <section class="section--qrcode">
-    
-      <h2>Choose a design</h2>
-      <p>Compare the ten designs and download your favorite as PNG or SVG.</p>
+    <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
 
-      <p id="qr-status" role="status" hidden></p>
-
-      <div class="color-container-group-list">
-
-        <div class="color-container-group">
-          <div class="qrcode-container-group">
-            <div class="qrcode-container">
-              <div id="qrcode-1-1" class="qrcode">
-              </div>
-              <div class="buttons">
-                <button onClick='download(1, 1, "png");' class="download"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(1, 1, "svg");' class="download"> <span class="icon-download">SVG</span> </button>
-              </div>
-            </div>
-            <div class="qrcode-container">
-              <div id="qrcode-1-2" class="qrcode">
-              </div>
-              <div class="buttons">
-                <button onClick='download(1, 2, "png");' class="download"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(1, 2, "svg");' class="download"> <span class="icon-download">SVG</span> </button>
+    <!-- QR codes -->
+    <section class="py-10 text-center sm:py-12">
+      <h2 class="text-2xl font-black tracking-tight">Choose a design</h2>
+      <p class="mt-1 text-base-content/70">Compare the ten designs and download your favorite as PNG or SVG.</p>
+      <p id="qr-status" role="status" hidden class="badge badge-soft badge-primary badge-lg mt-3 font-bold"></p>
+      <!-- Phones: one design per row (Rounded, Square). Wide screens: one design per column. -->
+      <div class="mt-6 grid grid-cols-2 gap-2 rounded-box bg-base-200 p-2 sm:gap-4 sm:p-6 lg:grid-flow-col lg:grid-cols-5 lg:grid-rows-2">
+          <div class="card border border-base-300 bg-base-100 shadow-sm">
+            <div id="qrcode-1-1" class="qrcode m-2 mb-0 flex items-center justify-center rounded-box bg-white p-2 sm:m-3 sm:mb-0"></div>
+            <div class="card-body items-center gap-0.5 p-3 text-center sm:p-4">
+              <h3 class="text-base leading-tight font-extrabold">Plain</h3>
+              <p class="text-sm text-base-content/70">Rounded</p>
+              <div class="card-actions mt-3 w-full">
+                <div class="join w-full" role="group" aria-label="Download Plain, rounded">
+                  <button onClick='download(1, 1, "png");' class="download btn btn-sm btn-primary join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>PNG</button>
+                  <button onClick='download(1, 1, "svg");' class="download btn btn-sm btn-primary btn-outline join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>SVG</button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-
-        <div class="color-container-group">
-          <div class="qrcode-container-group">
-            <div class="qrcode-container">
-              <div id="qrcode-2-1" class="qrcode">
-              </div>
-              <div class="buttons">
-                <button onClick='download(2, 1, "png");' class="download"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(2, 1, "svg");' class="download"> <span class="icon-download">SVG</span> </button>
-              </div>
-            </div>
-            <div class="qrcode-container">
-              <div id="qrcode-2-2" class="qrcode">
-              </div>
-              <div class="buttons">
-                <button onClick='download(2, 2, "png");' class="download"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(2, 2, "svg");' class="download"> <span class="icon-download">SVG</span> </button>
+          <div class="card border border-base-300 bg-base-100 shadow-sm">
+            <div id="qrcode-1-2" class="qrcode m-2 mb-0 flex items-center justify-center rounded-box bg-white p-2 sm:m-3 sm:mb-0"></div>
+            <div class="card-body items-center gap-0.5 p-3 text-center sm:p-4">
+              <h3 class="text-base leading-tight font-extrabold">Plain</h3>
+              <p class="text-sm text-base-content/70">Square</p>
+              <div class="card-actions mt-3 w-full">
+                <div class="join w-full" role="group" aria-label="Download Plain, square">
+                  <button onClick='download(1, 2, "png");' class="download btn btn-sm btn-primary join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>PNG</button>
+                  <button onClick='download(1, 2, "svg");' class="download btn btn-sm btn-primary btn-outline join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>SVG</button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-
-        <div class="color-container-group">
-          <div class="qrcode-container-group">
-            <div class="qrcode-container">
-              <div id="qrcode-3-1" class="qrcode">
-              </div>
-              <div class="buttons">
-                <button onClick='download(3, 1, "png");' class="download"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(3, 1, "svg");' class="download"> <span class="icon-download">SVG</span> </button>
-              </div>
-            </div>
-            <div class="qrcode-container">
-              <div id="qrcode-3-2" class="qrcode">
-              </div>
-              <div class="buttons">
-                <button onClick='download(3, 2, "png");' class="download"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(3, 2, "svg");' class="download"> <span class="icon-download">SVG</span> </button>
+          <div class="card border border-base-300 bg-base-100 shadow-sm">
+            <div id="qrcode-2-1" class="qrcode m-2 mb-0 flex items-center justify-center rounded-box bg-white p-2 sm:m-3 sm:mb-0"></div>
+            <div class="card-body items-center gap-0.5 p-3 text-center sm:p-4">
+              <h3 class="text-base leading-tight font-extrabold">Julia colors</h3>
+              <p class="text-sm text-base-content/70">Rounded</p>
+              <div class="card-actions mt-3 w-full">
+                <div class="join w-full" role="group" aria-label="Download Julia colors, rounded">
+                  <button onClick='download(2, 1, "png");' class="download btn btn-sm btn-primary join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>PNG</button>
+                  <button onClick='download(2, 1, "svg");' class="download btn btn-sm btn-primary btn-outline join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>SVG</button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-
-        <div class="color-container-group">
-          <div class="qrcode-container-group">
-            <div class="qrcode-container">
-              <div id="qrcode-4-1" class="qrcode">
-              </div>
-              <div class="buttons">
-                <button onClick='download(4, 1, "png");' class="download"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(4, 1, "svg");' class="download"> <span class="icon-download">SVG</span> </button>
-              </div>
-            </div>
-            <div class="qrcode-container">
-              <div id="qrcode-4-2" class="qrcode">
-              </div>
-              <div class="buttons">
-                <button onClick='download(4, 2, "png");' class="download"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(4, 2, "svg");' class="download"> <span class="icon-download">SVG</span> </button>
-              </div>
-            </div>  
-          </div>
-        </div>
-
-        <div class="color-container-group">
-          <div class="qrcode-container-group">
-            <div class="qrcode-container">
-              <div id="qrcode-5-1" class="qrcode">
-              </div>
-              <div class="buttons">
-                <button onClick='download(5, 1, "png");' class="download"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(5, 1, "svg");' class="download"> <span class="icon-download">SVG</span> </button>
-              </div>
-            </div>
-            <div class="qrcode-container">
-              <div id="qrcode-5-2" class="qrcode">
-              </div>
-              <div class="buttons">
-                <button onClick='download(5, 2, "png");' class="download"> <span class="icon-download">PNG</span> </button>
-                <button onClick='download(5, 2, "svg");' class="download"> <span class="icon-download">SVG</span> </button>
+          <div class="card border border-base-300 bg-base-100 shadow-sm">
+            <div id="qrcode-2-2" class="qrcode m-2 mb-0 flex items-center justify-center rounded-box bg-white p-2 sm:m-3 sm:mb-0"></div>
+            <div class="card-body items-center gap-0.5 p-3 text-center sm:p-4">
+              <h3 class="text-base leading-tight font-extrabold">Julia colors</h3>
+              <p class="text-sm text-base-content/70">Square</p>
+              <div class="card-actions mt-3 w-full">
+                <div class="join w-full" role="group" aria-label="Download Julia colors, square">
+                  <button onClick='download(2, 2, "png");' class="download btn btn-sm btn-primary join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>PNG</button>
+                  <button onClick='download(2, 2, "svg");' class="download btn btn-sm btn-primary btn-outline join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>SVG</button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-
+          <div class="card border border-base-300 bg-base-100 shadow-sm">
+            <div id="qrcode-3-1" class="qrcode m-2 mb-0 flex items-center justify-center rounded-box bg-white p-2 sm:m-3 sm:mb-0"></div>
+            <div class="card-body items-center gap-0.5 p-3 text-center sm:p-4">
+              <h3 class="text-base leading-tight font-extrabold">Julia dots</h3>
+              <p class="text-sm text-base-content/70">Rounded</p>
+              <div class="card-actions mt-3 w-full">
+                <div class="join w-full" role="group" aria-label="Download Julia dots, rounded">
+                  <button onClick='download(3, 1, "png");' class="download btn btn-sm btn-primary join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>PNG</button>
+                  <button onClick='download(3, 1, "svg");' class="download btn btn-sm btn-primary btn-outline join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>SVG</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card border border-base-300 bg-base-100 shadow-sm">
+            <div id="qrcode-3-2" class="qrcode m-2 mb-0 flex items-center justify-center rounded-box bg-white p-2 sm:m-3 sm:mb-0"></div>
+            <div class="card-body items-center gap-0.5 p-3 text-center sm:p-4">
+              <h3 class="text-base leading-tight font-extrabold">Julia dots</h3>
+              <p class="text-sm text-base-content/70">Square</p>
+              <div class="card-actions mt-3 w-full">
+                <div class="join w-full" role="group" aria-label="Download Julia dots, square">
+                  <button onClick='download(3, 2, "png");' class="download btn btn-sm btn-primary join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>PNG</button>
+                  <button onClick='download(3, 2, "svg");' class="download btn btn-sm btn-primary btn-outline join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>SVG</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card border border-base-300 bg-base-100 shadow-sm">
+            <div id="qrcode-4-1" class="qrcode m-2 mb-0 flex items-center justify-center rounded-box bg-white p-2 sm:m-3 sm:mb-0"></div>
+            <div class="card-body items-center gap-0.5 p-3 text-center sm:p-4">
+              <h3 class="text-base leading-tight font-extrabold">Julia logo</h3>
+              <p class="text-sm text-base-content/70">Rounded</p>
+              <div class="card-actions mt-3 w-full">
+                <div class="join w-full" role="group" aria-label="Download Julia logo, rounded">
+                  <button onClick='download(4, 1, "png");' class="download btn btn-sm btn-primary join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>PNG</button>
+                  <button onClick='download(4, 1, "svg");' class="download btn btn-sm btn-primary btn-outline join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>SVG</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card border border-base-300 bg-base-100 shadow-sm">
+            <div id="qrcode-4-2" class="qrcode m-2 mb-0 flex items-center justify-center rounded-box bg-white p-2 sm:m-3 sm:mb-0"></div>
+            <div class="card-body items-center gap-0.5 p-3 text-center sm:p-4">
+              <h3 class="text-base leading-tight font-extrabold">Julia logo</h3>
+              <p class="text-sm text-base-content/70">Square</p>
+              <div class="card-actions mt-3 w-full">
+                <div class="join w-full" role="group" aria-label="Download Julia logo, square">
+                  <button onClick='download(4, 2, "png");' class="download btn btn-sm btn-primary join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>PNG</button>
+                  <button onClick='download(4, 2, "svg");' class="download btn btn-sm btn-primary btn-outline join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>SVG</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card border border-base-300 bg-base-100 shadow-sm">
+            <div id="qrcode-5-1" class="qrcode m-2 mb-0 flex items-center justify-center rounded-box bg-white p-2 sm:m-3 sm:mb-0"></div>
+            <div class="card-body items-center gap-0.5 p-3 text-center sm:p-4">
+              <h3 class="text-base leading-tight font-extrabold">JuliaCon logo</h3>
+              <p class="text-sm text-base-content/70">Rounded</p>
+              <div class="card-actions mt-3 w-full">
+                <div class="join w-full" role="group" aria-label="Download JuliaCon logo, rounded">
+                  <button onClick='download(5, 1, "png");' class="download btn btn-sm btn-primary join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>PNG</button>
+                  <button onClick='download(5, 1, "svg");' class="download btn btn-sm btn-primary btn-outline join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>SVG</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card border border-base-300 bg-base-100 shadow-sm">
+            <div id="qrcode-5-2" class="qrcode m-2 mb-0 flex items-center justify-center rounded-box bg-white p-2 sm:m-3 sm:mb-0"></div>
+            <div class="card-body items-center gap-0.5 p-3 text-center sm:p-4">
+              <h3 class="text-base leading-tight font-extrabold">JuliaCon logo</h3>
+              <p class="text-sm text-base-content/70">Square</p>
+              <div class="card-actions mt-3 w-full">
+                <div class="join w-full" role="group" aria-label="Download JuliaCon logo, square">
+                  <button onClick='download(5, 2, "png");' class="download btn btn-sm btn-primary join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>PNG</button>
+                  <button onClick='download(5, 2, "svg");' class="download btn btn-sm btn-primary btn-outline join-item flex-1 px-2"><svg class="size-4 fill-current" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-336 288-528l51-51 105 105v-342h72v342l105-105 51 51-192 192ZM263.72-192Q234-192 213-213.15T192-264v-72h72v72h432v-72h72v72q0 29.7-21.16 50.85Q725.68-192 695.96-192H263.72Z"/></svg>SVG</button>
+                </div>
+              </div>
+            </div>
+          </div>
       </div>
-
-    </section>
-    
-    <section class="section--description">
-      <h2>About Julia:QR</h2>
-      <p>This is an unofficial QR code generator for Julia projects as the Julia edition of <a href="https://ohno.github.io/github-qr/">GitHub:QR</a>, built from the code of <a href="https://github.com/ohno/qr-code-generator">qr-code-generator</a>. The <a href="https://github.com/JuliaLang/julia-logo-graphics">Julia logos</a> are by Stefan Karpinski (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, monochrome version recolored black). The JuliaCon logo comes from the <a href="https://github.com/JuliaCon/www.juliacon.org/blob/franklin/_assets/shared/img/logo_20.svg">JuliaCon website source code</a>. This project depends on <a href="https://fonts.google.com/icons">Google Fonts Icons</a>, <a href="https://patterncraft.reactbd.com/">PatternCraft</a> and <a href="https://github.com/kozakdenys/qr-code-styling">QR Code Styling</a>. You can <a href="https://github.com/sponsors/ohno">buy me a coffee</a>☕</p>
     </section>
 
-  </section>  
+    <!-- About -->
+    <section class="about border-t border-base-300 py-10 text-center sm:py-12">
+      <h2 class="text-2xl font-black tracking-tight">About Julia:QR</h2>
+      <p class="mt-1 leading-relaxed text-base-content/70">This is an unofficial QR code generator for Julia projects as the Julia edition of <a href="https://ohno.github.io/github-qr/">GitHub:QR</a>, built from the code of <a href="https://github.com/ohno/qr-code-generator">qr-code-generator</a>. The <a href="https://github.com/JuliaLang/julia-logo-graphics">Julia logos</a> are by Stefan Karpinski (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, monochrome version recolored black). The JuliaCon logo comes from the <a href="https://github.com/JuliaCon/www.juliacon.org/blob/franklin/_assets/shared/img/logo_20.svg">JuliaCon website source code</a>. This project depends on <a href="https://fonts.google.com/icons">Google Fonts Icons</a>, <a href="https://github.com/kozakdenys/qr-code-styling">QR Code Styling</a>, <a href="https://tailwindcss.com/">Tailwind CSS</a> and <a href="https://daisyui.com/">daisyUI</a>. You can <a href="https://github.com/sponsors/ohno">buy me a coffee</a>☕</p>
+    </section>
 
+    </div>
   </main>
 
   <!-- Footer -->
-  <footer>
-    <a href="https://github.com/ohno/">© 2026 Shuhei Ohno</a>
-  </footer>	
+  <footer class="border-t border-base-300 bg-base-200">
+    <div class="mx-auto max-w-6xl px-4 py-6 text-center text-sm text-base-content/70 sm:px-6">
+      <a href="https://github.com/ohno/" class="link link-hover">© 2026 Shuhei Ohno</a>
+    </div>
+  </footer>
+
+  <!-- Header: transparent at the top of the page, frosted glass once the page scrolls -->
+  <script>
+    (() => {
+      const header = document.querySelector("header.navbar");
+      const update = () => header.toggleAttribute("data-scrolled", scrollY > 8);
+      addEventListener("scroll", update, { passive: true });
+      update();
+    })();
+  </script>
+
+  <!-- Light / dark: remember the choice, follow the system setting on a first visit -->
+  <script>
+    (() => {
+      const toggle = document.querySelector(".theme-controller");
+      try {
+        const saved = localStorage.getItem("theme");
+        toggle.checked = saved ? saved === "julia-dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      } catch (e) {}
+      toggle.addEventListener("change", () => {
+        try { localStorage.setItem("theme", toggle.checked ? "julia-dark" : "julia"); } catch (e) {}
+      });
+    })();
+  </script>
 
 </body>
 
